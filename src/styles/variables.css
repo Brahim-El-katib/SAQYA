@@ -1,0 +1,124 @@
+/* SAQYA Design System Variables */
+:root {
+  /* Primary Colors */
+  --color-primary: #244C39;
+  --color-primary-light: #2d5e47;
+  --color-primary-dark: #1a3829;
+  --color-secondary: #6D9976;
+  --color-secondary-light: #8ab392;
+  --color-water: #69A8B7;
+  --color-water-light: #8bbfc9;
+  --color-water-dark: #4d8f9e;
+
+  /* Backgrounds */
+  --color-bg-warm: #F6F7F2;
+  --color-bg-beige: #E8E4D8;
+  --color-bg-white: #FFFFFF;
+  --color-bg-card: #FFFFFF;
+  --color-bg-sidebar: #244C39;
+  --color-bg-hover: rgba(109, 153, 118, 0.08);
+
+  /* Text */
+  --color-text-primary: #25342C;
+  --color-text-secondary: #758078;
+  --color-text-light: #9aa89d;
+  --color-text-inverse: #FFFFFF;
+  --color-text-on-primary: #FFFFFF;
+
+  /* Status */
+  --color-warning: #D9A441;
+  --color-warning-light: #f0c968;
+  --color-warning-bg: rgba(217, 164, 65, 0.1);
+  --color-critical: #C96755;
+  --color-critical-light: #e08878;
+  --color-critical-bg: rgba(201, 103, 85, 0.1);
+  --color-success: #6D9976;
+  --color-success-light: #8ab392;
+  --color-success-bg: rgba(109, 153, 118, 0.1);
+  --color-info: #69A8B7;
+  --color-info-light: #8bbfc9;
+  --color-info-bg: rgba(105, 168, 183, 0.1);
+
+  /* Moisture */
+  --color-moisture-high: #6D9976;
+  --color-moisture-moderate: #D9A441;
+  --color-moisture-low: #C96755;
+  --color-moisture-excess: #69A8B7;
+  --color-moisture-none: #B0B8B3;
+
+  /* Borders */
+  --color-border: #E2E5DF;
+  --color-border-light: #EDEEE9;
+  --color-border-focus: #69A8B7;
+
+  /* Typography */
+  --font-ar: 'Tajawal', 'IBM Plex Sans Arabic', sans-serif;
+  --font-fr: 'Inter', sans-serif;
+  --font-family: var(--font-ar);
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-base: 0.9375rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.3125rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 0.75rem;
+  --spacing-base: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 2.5rem;
+  --spacing-3xl: 3rem;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 72px;
+  --header-height: 60px;
+  --content-max-width: 1400px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Z-index */
+  --z-sidebar: 100;
+  --z-header: 110;
+  --z-dropdown: 200;
+  --z-modal: 300;
+  --z-notification: 400;
+  --z-tooltip: 500;
+}
+
+/* French/LTR overrides */
+[dir="ltr"] {
+  --font-family: var(--font-fr);
+}

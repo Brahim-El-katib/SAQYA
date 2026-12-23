@@ -1,0 +1,326 @@
+/* ==========================================================================
+   SAQYA V1 — Global Theme System (Light Mode & Dark Mode)
+   ========================================================================== */
+
+/* ─── Default Light Mode (Preserves original SAQYA V1 Design) ─── */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* ─── Dark Mode Palette ────────────────────────────────────────── */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Primary & Brand */
+  --color-primary: #80B993;
+  --color-primary-light: #97cca9;
+  --color-primary-dark: #669f78;
+  --color-secondary: #80B993;
+  --color-secondary-light: #97cca9;
+  --color-water: #79B6C3;
+  --color-water-light: #97cbda;
+  --color-water-dark: #62a3b2;
+
+  /* Backgrounds */
+  --color-bg-warm: #17251F;        /* Main background */
+  --color-bg-beige: #1D3027;       /* Secondary background */
+  --color-bg-white: #243A30;       /* Surface */
+  --color-bg-card: #243A30;        /* Surface */
+  --color-bg-card-elevated: #2B4337; /* Elevated surface */
+  --color-bg-sidebar: #17251F;
+  --color-bg-hover: rgba(128, 185, 147, 0.14);
+
+  /* Text */
+  --color-text-primary: #E7F0E9;
+  --color-text-secondary: #A8BAAE;
+  --color-text-light: #7E9385;
+  --color-text-inverse: #17251F;
+  --color-text-on-primary: #17251F;
+
+  /* Status Colors & Backgrounds */
+  --color-warning: #E0C068;
+  --color-warning-light: #ebd082;
+  --color-warning-bg: rgba(224, 192, 104, 0.16);
+  --color-critical: #E57D6D;
+  --color-critical-light: #f09586;
+  --color-critical-bg: rgba(229, 125, 109, 0.18);
+  --color-success: #80B993;
+  --color-success-light: #97cca9;
+  --color-success-bg: rgba(128, 185, 147, 0.16);
+  --color-info: #79B6C3;
+  --color-info-light: #97cbda;
+  --color-info-bg: rgba(121, 182, 195, 0.16);
+
+  /* Borders */
+  --color-border: #385044;
+  --color-border-light: #2D4337;
+  --color-border-focus: #79B6C3;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 3px 10px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* ─── Dark Mode Specific Component Adaptations ─────────────────── */
+
+[data-theme="dark"] body {
+  background-color: var(--color-bg-warm);
+  color: var(--color-text-primary);
+}
+
+/* Header */
+[data-theme="dark"] .header {
+  background: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border);
+}
+
+[data-theme="dark"] .header__date {
+  background: var(--color-bg-card-elevated);
+  border-color: var(--color-border);
+  color: var(--color-primary);
+}
+
+/* Sidebar */
+[data-theme="dark"] .sidebar {
+  background: var(--color-bg-sidebar);
+  border-inline-end: 1px solid var(--color-border);
+}
+
+[data-theme="dark"] .sidebar__logo-text {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .sidebar__nav-link.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-inline-start: 3px solid #10b981;
+}
+
+[data-theme="dark"] .sidebar__nav-link.active svg {
+  color: #10b981;
+}
+
+/* Primary Buttons in Dark Mode */
+[data-theme="dark"] .btn-primary {
+  background: var(--color-primary);
+  color: #17251F;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: var(--color-primary-light);
+}
+
+[data-theme="dark"] .btn-verify {
+  background: var(--color-primary);
+  color: #17251F;
+}
+
+[data-theme="dark"] .btn-verify:hover:not(:disabled) {
+  background: var(--color-primary-light);
+}
+
+[data-theme="dark"] .btn-sim--primary {
+  background: var(--color-primary);
+  color: #17251F;
+}
+
+[data-theme="dark"] .btn-sim--primary:hover:not(:disabled) {
+  background: var(--color-primary-light);
+}
+
+/* Buttons and tools */
+[data-theme="dark"] .btn-tool {
+  background: var(--color-bg-card);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .btn-tool:hover {
+  background: var(--color-bg-hover);
+  border-color: var(--color-border-focus);
+}
+
+[data-theme="dark"] .btn-tool--active {
+  background: var(--color-primary);
+  color: #17251F;
+  border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .btn-secondary {
+  background: var(--color-bg-card-elevated);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+  background: var(--color-bg-hover);
+}
+
+/* Form inputs & selects */
+[data-theme="dark"] .form-input,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .market-search-box input {
+  background-color: var(--color-bg-beige);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .form-input:focus,
+[data-theme="dark"] .form-select:focus,
+[data-theme="dark"] .market-search-box input:focus {
+  border-color: var(--color-border-focus);
+}
+
+/* Category pills */
+[data-theme="dark"] .category-pill {
+  background: var(--color-bg-card);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+[data-theme="dark"] .category-pill--active {
+  background: var(--color-primary);
+  color: #17251F;
+  border-color: var(--color-primary);
+}
+
+/* Modals & Dialogs */
+[data-theme="dark"] .confirm-dialog,
+[data-theme="dark"] .farm-form-card,
+[data-theme="dark"] .product-modal-card,
+[data-theme="dark"] .json-viewer-card {
+  background: var(--color-bg-card-elevated);
+  border: 1px solid var(--color-border);
+}
+
+[data-theme="dark"] .confirm-dialog__footer,
+[data-theme="dark"] .farm-form-footer {
+  background: var(--color-bg-beige);
+  border-color: var(--color-border);
+}
+
+/* Notifications Panel */
+[data-theme="dark"] .notif-panel {
+  background: var(--color-bg-card-elevated);
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .notif-panel__item--unread {
+  background: rgba(121, 182, 195, 0.08);
+}
+
+/* Weather current card gradient */
+[data-theme="dark"] .current-weather-card {
+  background: linear-gradient(135deg, var(--color-bg-card) 0%, var(--color-bg-card-elevated) 100%);
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .weather-detail-box,
+[data-theme="dark"] .forecast-day-box {
+  background: var(--color-bg-beige);
+  border-color: var(--color-border);
+}
+
+/* Recommendation cards */
+[data-theme="dark"] .recommendation-item--warning {
+  background: rgba(224, 192, 104, 0.12);
+  border-color: rgba(224, 192, 104, 0.35);
+  color: #f0d588;
+}
+
+[data-theme="dark"] .recommendation-item--info {
+  background: rgba(121, 182, 195, 0.12);
+  border-color: rgba(121, 182, 195, 0.35);
+  color: #a7ddec;
+}
+
+/* Robot Connection Card */
+[data-theme="dark"] .connection-verify-card {
+  background: var(--color-bg-beige);
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .connection-result-box {
+  background: rgba(121, 182, 195, 0.12);
+  border-color: rgba(121, 182, 195, 0.3);
+}
+
+[data-theme="dark"] .btn-sim {
+  background: var(--color-bg-card);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+/* Market product card image area */
+[data-theme="dark"] .product-card__image-placeholder {
+  background: var(--color-bg-beige);
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .category-icon-circle {
+  background: rgba(128, 185, 147, 0.15);
+  color: var(--color-primary);
+}
+
+/* MAP STYLING IN DARK MODE — CRITICAL MAP INTEGRITY REQUIREMENT:
+   Preserve real map tiles! Do NOT invert or distort actual geographical imagery!
+   Only adapt surrounding elements: controls, legend overlay, tooltips, popups. */
+[data-theme="dark"] .leaflet-tile {
+  filter: none !important; /* Preserves geographic map tile accuracy */
+}
+
+[data-theme="dark"] .map-legend-overlay {
+  background: rgba(36, 58, 48, 0.95);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .leaflet-bar a {
+  background-color: var(--color-bg-card) !important;
+  color: var(--color-text-primary) !important;
+  border-bottom-color: var(--color-border) !important;
+}
+
+[data-theme="dark"] .leaflet-bar a:hover {
+  background-color: var(--color-bg-hover) !important;
+}
+
+[data-theme="dark"] .leaflet-tooltip {
+  background: var(--color-bg-card-elevated) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+[data-theme="dark"] .leaflet-popup-content-wrapper {
+  background: var(--color-bg-card-elevated) !important;
+  color: var(--color-text-primary) !important;
+  border: 1px solid var(--color-border);
+}
+
+[data-theme="dark"] .leaflet-popup-tip {
+  background: var(--color-bg-card-elevated) !important;
+}
+
+/* Tables */
+[data-theme="dark"] .measurements-table th {
+  background: var(--color-bg-beige);
+  border-bottom-color: var(--color-border);
+}
+
+[data-theme="dark"] .measurements-table td {
+  border-bottom-color: var(--color-border);
+}
+
+/* Scrollbars in Dark Mode */
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-light);
+}

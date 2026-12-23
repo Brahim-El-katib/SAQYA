@@ -1,0 +1,338 @@
+/* ==========================================================================
+   SAQYA — Seller Storefront Modal (Discord & Facebook Marketplace Style)
+   ========================================================================== */
+
+.storefront-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 15, 20, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.storefront-modal-container.discord-style {
+  background: var(--bg-card, #ffffff);
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  border-radius: 20px;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border-color, #e2e8f0);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Discord Cover Banner */
+.storefront-discord-banner {
+  height: 160px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px;
+}
+
+.storefront-discord-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.storefront-discord-close:hover {
+  background: rgba(0, 0, 0, 0.85);
+  transform: scale(1.1);
+}
+
+/* Discord Header Body with Overlapping Avatar */
+.storefront-discord-header {
+  padding: 0 26px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: -46px;
+  position: relative;
+  z-index: 2;
+}
+
+.storefront-avatar-container {
+  position: relative;
+}
+
+.storefront-discord-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--bg-card, #ffffff);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  background: #ffffff;
+}
+
+.storefront-online-dot {
+  position: absolute;
+  bottom: 8px;
+  inset-inline-start: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 3px solid var(--bg-card, #ffffff);
+}
+
+.storefront-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.discord-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.discord-btn.whatsapp {
+  background: #25d366;
+  color: #ffffff;
+}
+
+.discord-btn.whatsapp:hover {
+  background: #20ba59;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+}
+
+.discord-btn.phone {
+  background: var(--bg-surface, #f1f5f9);
+  color: var(--text-primary, #1e293b);
+  border: 1px solid var(--border-color, #cbd5e1);
+}
+
+.discord-btn.phone:hover {
+  background: #e2e8f0;
+}
+
+/* Profile Details */
+.storefront-profile-details {
+  padding: 14px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-bottom: 1px solid var(--border-color, #f1f5f9);
+}
+
+.storefront-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.storefront-main-name {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+}
+
+.storefront-verified-blue-badge {
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+}
+
+.storefront-handle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.82rem;
+  flex-wrap: wrap;
+}
+
+.storefront-handle {
+  font-weight: 700;
+  color: #3b82f6;
+  font-family: monospace;
+}
+
+.storefront-location,
+.storefront-joined {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.storefront-discord-bio {
+  margin: 8px 0 0 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary, #475569);
+  line-height: 1.5;
+}
+
+.storefront-tabs-bar {
+  margin-top: 14px;
+  display: flex;
+  border-bottom: 2px solid var(--border-color, #f1f5f9);
+}
+
+.storefront-tab-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+  border-bottom: 2px solid #2563eb;
+  margin-bottom: -2px;
+}
+
+/* Products Catalog (Facebook Marketplace Style) */
+.storefront-products-catalog {
+  padding: 20px 26px 26px 26px;
+}
+
+.storefront-empty-msg {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.88rem;
+}
+
+.fb-marketplace-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.fb-product-card {
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.fb-product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.1);
+  border-color: #cbd5e1;
+}
+
+.fb-prod-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #f1f5f9;
+}
+
+.fb-prod-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fb-prod-price-chip {
+  position: absolute;
+  bottom: 8px;
+  inset-inline-start: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
+}
+
+.fb-prod-content {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fb-prod-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fb-prod-sub {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-secondary, #64748b);
+}
+
+.fb-prod-wa-btn {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 6px;
+  background: rgba(37, 211, 102, 0.12);
+  color: #15803d;
+  font-weight: 700;
+  font-size: 0.78rem;
+  border: 1px solid rgba(37, 211, 102, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fb-prod-wa-btn:hover {
+  background: #25d366;
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .storefront-discord-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .storefront-header-actions {
+    width: 100%;
+  }
+  .discord-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}

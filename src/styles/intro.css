@@ -1,0 +1,360 @@
+/* ==========================================================================
+   SAQYA V1 — Cinematic Introduction Styles
+   ========================================================================== */
+
+.saqya-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background-color: #0c1811;
+  color: #E7F0E9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  font-family: var(--font-ar);
+  opacity: 1;
+  transition: opacity 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.saqya-intro--exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ─── Continuous Atmosphere & Canvas (Scene 02) ─────────────────── */
+.saqya-atmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.saqya-atmosphere__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Scene 01: Soft Luminous Awakening & Sweep */
+.saqya-atmosphere__light-sweep {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(128, 185, 147, 0.5) 0%, rgba(105, 168, 183, 0.25) 30%, rgba(10, 20, 15, 0) 70%);
+  opacity: 0;
+  transform: scale(0.2);
+  pointer-events: none;
+}
+
+.saqya-atmosphere__light-sweep--active {
+  animation: lightBurstAndSweep 1400ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes lightBurstAndSweep {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  30% {
+    opacity: 0.85;
+    transform: scale(0.9);
+  }
+  65% {
+    opacity: 0.5;
+    transform: scale(1.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+/* ─── Skip Button ──────────────────────────────────────────────── */
+.saqya-intro__skip-btn {
+  position: absolute;
+  top: 28px;
+  inset-inline-end: 32px;
+  z-index: 999999;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  background: rgba(17, 34, 24, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(128, 185, 147, 0.45);
+  border-radius: var(--radius-full);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5),
+              0 0 0 1px rgba(128, 185, 147, 0.15);
+  transition: all var(--transition-fast);
+}
+
+.saqya-intro__skip-btn:hover {
+  background: #244C39;
+  color: #FFFFFF;
+  border-color: #80B993;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(128, 185, 147, 0.35);
+}
+
+.saqya-intro__skip-btn:active {
+  transform: translateY(0);
+}
+
+/* ─── Scene 03: Messages Sequence ──────────────────────────────── */
+.intro-messages {
+  position: relative;
+  z-index: 10;
+  max-width: 680px;
+  width: 90%;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+.intro-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  transition: opacity 550ms cubic-bezier(0.25, 1, 0.5, 1), transform 550ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.intro-message--entering {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.intro-message--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.intro-message--exiting {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.intro-message__pill {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #80B993;
+  background: rgba(128, 185, 147, 0.12);
+  border: 1px solid rgba(128, 185, 147, 0.25);
+  padding: 3px 12px;
+  border-radius: var(--radius-full);
+}
+
+.intro-message__text {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #E7F0E9;
+  line-height: 1.45;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+  letter-spacing: -0.3px;
+}
+
+@media (max-width: 640px) {
+  .intro-message__text {
+    font-size: 1.5rem;
+  }
+}
+
+/* ─── Scene 04: SAQYA Logo Reveal ──────────────────────────────── */
+.saqya-reveal {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: revealEnter 800ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes revealEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.saqya-reveal__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.saqya-reveal__logo-box {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.saqya-reveal__logo-svg {
+  width: 90px;
+  height: 90px;
+  filter: drop-shadow(0 8px 24px rgba(105, 168, 183, 0.35));
+  z-index: 2;
+  transition: transform 500ms ease;
+}
+
+.saqya-reveal--settled .saqya-reveal__logo-svg {
+  transform: scale(1.02);
+}
+
+/* Luminous Aura */
+.saqya-reveal__aura {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(128, 185, 147, 0.35) 0%, rgba(105, 168, 183, 0.15) 50%, rgba(0, 0, 0, 0) 75%);
+  filter: blur(12px);
+  z-index: 1;
+  animation: auraPulse 3s ease-in-out infinite;
+}
+
+@keyframes auraPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 0.9; }
+}
+
+/* Sparkle Orbital Trajectory */
+.saqya-reveal__orbit {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  top: -15px;
+  left: -15px;
+  border-radius: 50%;
+  z-index: 3;
+  pointer-events: none;
+  animation: sparkleOrbit 1500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes sparkleOrbit {
+  0% {
+    transform: rotate(-30deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotate(330deg);
+    opacity: 0;
+  }
+}
+
+.saqya-reveal__sparkle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 16px #80B993);
+}
+
+.saqya-reveal__sparkle-icon {
+  width: 100%;
+  height: 100%;
+  animation: sparkleTwinkle 600ms ease-in-out infinite alternate;
+}
+
+@keyframes sparkleTwinkle {
+  from { transform: scale(0.8) rotate(0deg); }
+  to { transform: scale(1.25) rotate(45deg); }
+}
+
+/* Brand Titles */
+.saqya-reveal__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.saqya-reveal__titles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.saqya-reveal__title-ar {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #E7F0E9;
+  letter-spacing: -0.5px;
+}
+
+.saqya-reveal__title-divider {
+  font-size: 1.5rem;
+  color: #80B993;
+  opacity: 0.6;
+}
+
+.saqya-reveal__title-en {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #80B993;
+  font-family: var(--font-fr);
+}
+
+.saqya-reveal__tagline {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: #79B6C3;
+  text-transform: uppercase;
+  font-family: var(--font-fr);
+  opacity: 0.9;
+}
+
+/* ─── Reduced Motion Support ───────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .saqya-atmosphere__light-sweep--active {
+    animation: none;
+    opacity: 0;
+  }
+
+  .intro-message {
+    transition: opacity 300ms ease;
+    transform: none !important;
+  }
+
+  .saqya-reveal {
+    animation: none;
+    transform: none !important;
+  }
+
+  .saqya-reveal__orbit {
+    display: none;
+  }
+}

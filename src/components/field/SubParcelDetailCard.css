@@ -1,0 +1,297 @@
+/* ==========================================================================
+   SAQYA — Simplified Sub-Parcel Detail Card Styling
+   Clean, floating, uncluttered
+   ========================================================================== */
+
+.subparcel-detail-card {
+  position: absolute;
+  bottom: 1.25rem;
+  inset-inline-start: 1.25rem;
+  z-index: 1000;
+  width: min(92vw, 380px);
+  background: var(--color-surface, #ffffff);
+  border-radius: 14px;
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.12));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(36, 76, 57, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: detailCardSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes detailCardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+[data-theme='dark'] .subparcel-detail-card {
+  background: var(--color-surface, #14231b);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+.detail-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface-subtle, #f8faf9);
+  border-bottom: 1px solid var(--color-border, rgba(0, 0, 0, 0.08));
+}
+
+[data-theme='dark'] .detail-card-header {
+  background: rgba(20, 35, 27, 0.6);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.detail-card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.detail-crop-icon-bubble {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.detail-parcel-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text-primary, #111827);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.detail-crop-type {
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: block;
+  margin-top: 2px;
+}
+
+.detail-card-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary, #6b7280);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.detail-card-close:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.detail-card-body {
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Coordinates Line */
+.detail-coord-line {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--color-text-secondary, #4b5563);
+  background: var(--color-surface-subtle, #f8faf9);
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.06));
+}
+
+[data-theme='dark'] .detail-coord-line {
+  background: rgba(0, 0, 0, 0.2);
+  color: #cbd5e1;
+}
+
+.detail-coord-icon {
+  color: var(--color-primary, #244c39);
+  flex-shrink: 0;
+}
+
+[data-theme='dark'] .detail-coord-icon {
+  color: #34d399;
+}
+
+.detail-coord-line strong {
+  color: var(--color-text-primary, #111827);
+}
+
+[data-theme='dark'] .detail-coord-line strong {
+  color: #ffffff;
+}
+
+/* Moisture strip */
+.detail-moisture-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.detail-strip-label {
+  color: var(--color-text-secondary, #6b7280);
+}
+
+.detail-moisture-num {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-primary, #244c39);
+}
+
+[data-theme='dark'] .detail-moisture-num {
+  color: #34d399;
+}
+
+.detail-target-hint {
+  font-size: 0.72rem;
+  color: var(--color-text-secondary, #9ca3af);
+  margin-inline-start: auto;
+}
+
+/* AI Recommendation Box */
+.detail-ai-recommendation-box {
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border: 1px solid transparent;
+}
+
+.detail-ai-recommendation-box.status--rain_delay {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.25);
+}
+
+.detail-ai-recommendation-box.status--needed,
+.detail-ai-recommendation-box.status--urgent {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.detail-ai-recommendation-box.status--optimal {
+  background: var(--color-surface-subtle, #f8faf9);
+  border-color: var(--color-border, rgba(0, 0, 0, 0.08));
+}
+
+.ai-box-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #d97706;
+}
+
+.ai-box-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ai-box-content--rain {
+  color: #1e40af;
+}
+
+[data-theme='dark'] .ai-box-content--rain {
+  color: #93c5fd;
+}
+
+.ai-box-content--water {
+  color: #065f46;
+}
+
+[data-theme='dark'] .ai-box-content--water {
+  color: #6ee7b7;
+}
+
+.ai-box-content--ok {
+  color: #3730a3;
+}
+
+[data-theme='dark'] .ai-box-content--ok {
+  color: #c7d2fe;
+}
+
+/* Footer Actions */
+.detail-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--color-border, rgba(0, 0, 0, 0.08));
+  background: var(--color-surface-subtle, #f8faf9);
+}
+
+[data-theme='dark'] .detail-card-footer {
+  background: rgba(20, 35, 27, 0.6);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.btn-detail-action {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.12));
+}
+
+.btn-detail-edit {
+  background: var(--color-surface, #ffffff);
+  color: var(--color-primary, #244c39);
+}
+
+[data-theme='dark'] .btn-detail-edit {
+  background: rgba(255, 255, 255, 0.06);
+  color: #34d399;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-detail-edit:hover {
+  background: rgba(47, 191, 143, 0.15);
+  border-color: #2fbf8f;
+}
+
+.btn-detail-delete {
+  background: transparent;
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.btn-detail-delete:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+}

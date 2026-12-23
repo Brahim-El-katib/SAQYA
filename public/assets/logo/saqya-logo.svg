@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Water droplet shape -->
+  <path d="M100 20 C100 20 55 85 55 120 C55 148 75 170 100 170 C125 170 145 148 145 120 C145 85 100 20 100 20Z" fill="#69A8B7" opacity="0.9"/>
+  <!-- Inner droplet highlight -->
+  <path d="M100 35 C100 35 70 88 70 115 C70 131.5 83.4 145 100 145 C116.6 145 130 131.5 130 115 C130 88 100 35 100 35Z" fill="#244C39" opacity="0.15"/>
+  <!-- Leaf/plant growing from droplet -->
+  <path d="M100 95 C100 95 88 78 78 72 C68 66 55 68 55 68 C55 68 62 80 72 86 C82 92 95 90 100 95Z" fill="#6D9976"/>
+  <path d="M100 95 C100 95 112 78 122 72 C132 66 145 68 145 68 C145 68 138 80 128 86 C118 92 105 90 100 95Z" fill="#244C39" opacity="0.7"/>
+  <!-- Small stem -->
+  <line x1="100" y1="95" x2="100" y2="115" stroke="#244C39" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

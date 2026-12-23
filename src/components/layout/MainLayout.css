@@ -1,0 +1,62 @@
+/* MainLayout */
+.layout {
+  min-height: 100vh;
+  background: var(--color-bg-warm);
+  overflow-x: hidden;
+  position: relative;
+  /* NO transform or filter here to preserve true viewport position: fixed for Sidebar & Header */
+}
+
+.layout__content {
+  padding-top: var(--header-height);
+  min-height: 100vh;
+  transition: padding var(--transition-base);
+  overflow-x: hidden;
+}
+
+[dir="rtl"] .layout__content {
+  padding-right: var(--sidebar-width);
+}
+
+[dir="ltr"] .layout__content {
+  padding-left: var(--sidebar-width);
+}
+
+.layout__page {
+  padding: var(--spacing-lg);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  box-sizing: border-box;
+  animation: pageContentEntrance 450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageContentEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Responsive (Tablets & Mobile <= 1024px) ─── */
+@media (max-width: 1024px) {
+  [dir="rtl"] .layout__content,
+  [dir="ltr"] .layout__content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .layout__page {
+    padding: var(--spacing-base);
+  }
+}
+
+/* ─── Mobile Phones (<= 640px) ─── */
+@media (max-width: 640px) {
+  .layout__page {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+}
