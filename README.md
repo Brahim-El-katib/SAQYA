@@ -1,5 +1,14 @@
 # SAQYA (سقيا) — Smart Agriculture & Water Intelligence
 
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![CSS3](https://img.shields.io/badge/CSS3-Responsive_RTL%2FLTR-1572B6?style=flat-square&logo=css3&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8+-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-GIS_Maps-199900?style=flat-square&logo=leaflet&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Optional_Auth-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
+
 > "Water Smart. Farm Smart." — "ذكاء مائي. زراعة ذكية."
 
 SAQYA is a professional web application designed for farmers and precision agriculture specialists to optimize irrigation water usage through autonomous soil moisture inspection.
@@ -38,20 +47,20 @@ The central concept is an autonomous agricultural rover that navigates a farm, s
   - Store management, community posts, ads/offers packages, and admin dashboards.
 - **Authentication, Persistence & Optional Backends**:
   - Built-in local persistence (`localStorage`) for instant demo setup without external services.
-  - Optional Supabase cloud auth and optional PHP/MySQL/SQLite backend (`backend/`, `backend-php/`).
+  - Optional Supabase cloud auth and PHP / MySQL backend (`backend/`, `backend-php/`).
   - Environment-based secrets and strict `.gitignore` rules (no hardcoded passwords or live DB files committed).
 
 ---
 
 ## 2. Technology Stack
 
-- **Framework**: React 19 + Vite 8
-- **Language**: JavaScript (ES6+)
-- **Routing**: React Router v7
-- **Styling**: Modern CSS with CSS custom properties (design tokens) and RTL support
+- **Frontend**: React 19, Vite 8, JavaScript (ES6+), React Router v7
+- **Backend API**: PHP 8+ REST API (`backend/`, `backend-php/`) with PDO & Bcrypt password hashing
+- **Database**: MySQL / MariaDB (with optional Supabase cloud auth & local demo storage)
+- **Styling**: Modern CSS with CSS custom properties (design tokens), Dark/Light themes, and full RTL/LTR support
 - **Maps & GIS**: Leaflet 1.9, React-Leaflet 5, Turf.js 7
-- **Localization**: i18next & react-i18next
-- **Icons**: Lucide React
+- **Localization**: i18next & react-i18next (Arabic, French, English)
+- **Charts & Icons**: Recharts, Lucide React, custom 3D vector SVG icons
 - **Weather API**: Open-Meteo public forecast API
 - **Testing**: Vitest
 
